@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouncing OpenCode</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        #bouncing-text {
+            position: absolute;
+            font-size: 80px;
+            font-weight: 900;
+            color: #00ff88;
+            text-shadow: 
+                0 0 10px #00ff88,
+                0 0 20px #00ff88,
+                0 0 40px #00ff88,
+                0 0 80px #00ff88;
+            animation: bounce 2s ease-in-out infinite;
+            letter-spacing: 4px;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(100px, -200px) scale(1.1);
+            }
+            50% {
+                transform: translate(-150px, 150px) scale(0.9);
+            }
+            75% {
+                transform: translate(200px, -100px) scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="bouncing-text">OpenCode</div>
+
+    <script>
+        const text = document.getElementById('bouncing-text');
+        let x = Math.random() * (window.innerWidth - 200);
+        let y = Math.random() * (window.innerHeight - 100);
+        let dx = 4;
+        let dy = 4;
+        const speed = 4;
+
+        function animate() {
+            x += dx;
+            y += dy;
+
+            if (x + text.offsetWidth >= window.innerWidth || x <= 0) {
+                dx = -dx;
+                text.style.textShadow = getRandomColor();
+            }
+            if (y + text.offsetHeight >= window.innerHeight || y <= 0) {
+                dy = -dy;
+                text.style.textShadow = getRandomColor();
+            }
+
+            text.style.left = x + 'px';
+            text.style.top = y + 'px';
+
+            requestAnimationFrame(animate);
+        }
+
+        function getRandomColor() {
+            const colors = [
+                '#00ff88',
+                '#ff0066',
+                '#00ccff',
+                '#ffcc00',
+                '#ff6600',
+                '#cc66ff',
+                '#66ffcc'
+            ];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            return `0 0 10px ${color}, 0 0 20px ${color}, 0 0 40px ${color}, 0 0 80px ${color}`;
+        }
+
+        text.style.left = x + 'px';
+        text.style.top = y + 'px';
+        animate();
+    </script>
+</body>
+</html>
